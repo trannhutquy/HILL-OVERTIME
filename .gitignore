@@ -1,0 +1,7 @@
+# File tam cua Windows / macOS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*
+*.tmp
+*.swp
