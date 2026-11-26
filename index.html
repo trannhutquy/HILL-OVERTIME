@@ -57,13 +57,52 @@
   }
   function hex(c) { return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join(''); }
   function setMeta(c) { var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', c || '#4c1d95'); }
-  function valid(t) { return t && (t.m === 'black' || (t.m === 'hue' && isFinite(Number(t.h)))); }
+  function valid(t) { return t && (t.m === 'black' || t.m === 'pinkwhite' || (t.m === 'hue' && isFinite(Number(t.h)))); }
+
+  /* icon/logo hồng đi cùng bộ màu hồng–trắng, bật lại bình thường khi đổi theme khác */
+  var iconsState = null;
+  function onReady(fn) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
+    else fn();
+  }
+  function setIcons(pink) {
+    if (iconsState === pink) return;
+    iconsState = pink;
+    onReady(function () {
+      var from = pink ? 'icons/logo-mark.png' : 'icons/logo-mark-bday.png';
+      var to = pink ? 'icons/logo-mark-bday.png' : 'icons/logo-mark.png';
+      var im = document.querySelectorAll('img[src$="' + from + '"]');
+      for (var i = 0; i < im.length; i++) im[i].setAttribute('src', to);
+      var ic = document.querySelectorAll('link[rel="icon"]');
+      for (var j = 0; j < ic.length; j++) {
+        var h = ic[j].getAttribute('href') || '';
+        ic[j].setAttribute('href', pink
+          ? h.replace('favicon-32.png', 'favicon-32-bday.png').replace('favicon-64.png', 'favicon-64-bday.png')
+          : h.replace('favicon-32-bday.png', 'favicon-32.png').replace('favicon-64-bday.png', 'favicon-64.png'));
+      }
+    });
+  }
+  function statusBar(light) {
+    var sb = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+    if (sb) sb.setAttribute('content', light ? 'default' : 'black-translucent');
+  }
 
   function apply(t) {
     if (bday) return;          // 26/11: giữ giao diện hồng, không áp màu đã lưu
+    if (t && t.m === 'pinkwhite') {
+      KEYS.forEach(function (k) { if (VAR[k]) W.style.removeProperty(VAR[k]); if (RGB[k]) W.style.removeProperty(RGB[k]); });
+      W.style.removeProperty('--orb-o');
+      W.classList.add('pinkwhite');       // dùng chung CSS hồng–trắng với 26/11, nhưng không bật hộp quà/ảnh
+      setMeta('#ffdbea');
+      statusBar(true);
+      setIcons(true);
+      return;
+    }
+    W.classList.remove('pinkwhite');
+    setIcons(false);
     if (!valid(t)) {
       KEYS.forEach(function (k) { if (VAR[k]) W.style.removeProperty(VAR[k]); if (RGB[k]) W.style.removeProperty(RGB[k]); });
-      W.style.removeProperty('--orb-o'); setMeta(null); return;
+      W.style.removeProperty('--orb-o'); setMeta(null); statusBar(false); return;
     }
     var p = t.m === 'black' ? BLACK : palette(Number(t.h));
     KEYS.forEach(function (k) {
@@ -71,6 +110,7 @@
       if (RGB[k]) W.style.setProperty(RGB[k], p[k].join(','));
     });
     W.style.setProperty('--orb-o', t.m === 'black' ? '.28' : '1');     // nền đen: đốm sáng mờ đi cho dịu và đỡ tốn pin
+    statusBar(false);
     setMeta(hex(p.bg1));
   }
 
@@ -591,7 +631,7 @@ kbd{display:inline-block;min-width:22px;padding:0 6px;border-radius:7px;text-ali
 #hillThemeBox{display:block;padding:14px 16px;margin-top:14px}
 #hillThemeBox .tx b{display:block;font-size:15px}
 #hillThemeBox .tx small{display:block;color:var(--ink-2);font-size:12.5px;margin-top:2px}
-.swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0 8px}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 8px}
 .sw{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink-2);font-size:11px;line-height:1.1}
 .sw span{display:block;width:100%;aspect-ratio:1;border-radius:14px;border:2px solid rgba(255,255,255,.3);transition:transform .25s var(--spring),box-shadow .25s}
 .sw:active span{transform:scale(.92)}
@@ -820,8 +860,8 @@ kbd{display:inline-block;min-width:22px;padding:0 6px;border-radius:7px;text-ali
 .tabbar button{font-size:11.5px;font-weight:700}
 .tabbar button svg{width:21px;height:21px}
 
-/* ======================= SINH NHẬT 26/11: giao diện hồng nhạt – trắng ======================= */
-/* Chỉ bật khi <html> có class "bday" (script đầu trang tự thêm đúng ngày 26/11).
+/* ======================= HỒNG TRẮNG: sinh nhật 26/11 + theme chọn hằng ngày ======================= */
+/* Bật khi <html> có class "bday" (tự ngày 26/11) hoặc "pinkwhite" (người dùng chọn trong Cài đặt).
    Màu người dùng đã chọn vẫn nằm trong localStorage, hôm sau tự quay lại. */
 html:is(.bday,.pinkwhite){
   --bg1:#ffe1ee;--bg2:#ffd0e2;--bg3:#fff1f7;--bg4:#ffffff;
