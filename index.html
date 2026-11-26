@@ -823,7 +823,7 @@ kbd{display:inline-block;min-width:22px;padding:0 6px;border-radius:7px;text-ali
 /* ======================= SINH NHẬT 26/11: giao diện hồng nhạt – trắng ======================= */
 /* Chỉ bật khi <html> có class "bday" (script đầu trang tự thêm đúng ngày 26/11).
    Màu người dùng đã chọn vẫn nằm trong localStorage, hôm sau tự quay lại. */
-html.bday{
+html:is(.bday,.pinkwhite){
   --bg1:#ffe1ee;--bg2:#ffd0e2;--bg3:#fff1f7;--bg4:#ffffff;
   --ink:#4b1730;--ink-2:rgba(75,23,48,.78);--ink-3:rgba(75,23,48,.58);
   --stroke:rgba(219,112,147,.32);
@@ -832,70 +832,70 @@ html.bday{
   --tint-rgb:255,255,255;--panel-rgb:255,250,252;--shade-rgb:190,60,110;--glass-rgb:255,240,246;
   --scrim-rgb:90,20,50;--orb-o:.55;
 }
-html.bday .glass{
+html:is(.bday,.pinkwhite) .glass{
   background:linear-gradient(135deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.46) 46%,rgba(255,255,255,.68) 100%),var(--tint);
   border-color:rgba(219,112,147,.3);
   box-shadow:inset 0 1px 1px rgba(255,255,255,.95),0 12px 30px rgba(190,60,110,.16);
 }
-html.bday .sidecard .keys{border-top-color:rgba(219,112,147,.28)}
-html.bday .date{background:rgba(255,255,255,.55);border-color:rgba(219,112,147,.3)}
-html.bday .preset{background:rgba(255,255,255,.6);border-color:rgba(219,112,147,.28);
+html:is(.bday,.pinkwhite) .sidecard .keys{border-top-color:rgba(219,112,147,.28)}
+html:is(.bday,.pinkwhite) .date{background:rgba(255,255,255,.55);border-color:rgba(219,112,147,.3)}
+html:is(.bday,.pinkwhite) .preset{background:rgba(255,255,255,.6);border-color:rgba(219,112,147,.28);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.85)}
-html.bday .preset.sel{background:linear-gradient(135deg,rgba(249,168,212,.8),rgba(244,114,182,.6));
+html:is(.bday,.pinkwhite) .preset.sel{background:linear-gradient(135deg,rgba(249,168,212,.8),rgba(244,114,182,.6));
   border-color:rgba(236,72,153,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 0 22px rgba(236,72,153,.25)}
-html.bday .preset.off b{color:#be123c}
-html.bday .preset.sunp{border-color:rgba(217,119,6,.35)}
-html.bday .preset.sunp b{color:#b45309}
-html.bday .row.rest{--tint:rgba(255,208,225,.88);border-color:rgba(236,72,153,.45);
+html:is(.bday,.pinkwhite) .preset.off b{color:#be123c}
+html:is(.bday,.pinkwhite) .preset.sunp{border-color:rgba(217,119,6,.35)}
+html:is(.bday,.pinkwhite) .preset.sunp b{color:#b45309}
+html:is(.bday,.pinkwhite) .row.rest{--tint:rgba(255,208,225,.88);border-color:rgba(236,72,153,.45);
   box-shadow:inset 0 1px 1px rgba(255,255,255,.9),0 10px 26px rgba(236,72,153,.18)}
-html.bday .row.rest .ra{color:#9d174d}
-html.bday .row.sun{--tint:rgba(255,236,190,.88);border-color:rgba(245,158,11,.45);
+html:is(.bday,.pinkwhite) .row.rest .ra{color:#9d174d}
+html:is(.bday,.pinkwhite) .row.sun{--tint:rgba(255,236,190,.88);border-color:rgba(245,158,11,.45);
   box-shadow:inset 0 1px 1px rgba(255,255,255,.9),0 10px 26px rgba(217,119,6,.16)}
-html.bday .row.sun .ra,html.bday .row.sun .right b{color:#92400e}
-html.bday .year.sunpill{color:#b45309;border-color:rgba(217,119,6,.35)}
-html.bday .status.ok::before{background:#10b981;box-shadow:0 0 10px #10b981}
-html.bday .tag{background:rgba(236,72,153,.14);color:#9d174d;border-color:rgba(236,72,153,.38)}
-html.bday .tag.muted{background:rgba(75,23,48,.06);color:var(--ink-3);border-color:rgba(75,23,48,.14)}
-html.bday .tag.off{background:#ffd9e2;color:#7f1238}
-html.bday .tag.sun{background:#fde68a;color:#78350f}
-html.bday .chip.up b{color:#047857}
-html.bday .chip.down b{color:#be123c}
-html.bday .dt{background:rgba(219,112,147,.18)}
-html.bday .ct.hi{fill:#5b1230}
-html.bday svg.chart line{stroke:rgba(120,40,70,.22)}
-html.bday .col .bar[fill="rgba(255,255,255,.35)"]{fill:rgba(120,40,70,.18)}
-html.bday .cd{background:rgba(255,255,255,.5);border-color:rgba(219,112,147,.18)}
-html.bday .cd.has{box-shadow:inset 0 1px 0 rgba(255,255,255,.85)}
-html.bday .cd.has b,html.bday .cd.has small{color:#5b1230}
-html.bday .cd.rest{background:rgba(255,196,218,.72);border-color:rgba(236,72,153,.4)}
-html.bday .cd.rest small{color:#9d174d}
-html.bday .cd.sun{background:rgba(253,224,71,.32);border-color:rgba(217,119,6,.35)}
-html.bday .cd.sun b{color:#92400e}
-html.bday .cd.sun.has{background:linear-gradient(150deg,rgba(253,224,71,.8),rgba(251,191,36,.62));
+html:is(.bday,.pinkwhite) .row.sun .ra,html:is(.bday,.pinkwhite) .row.sun .right b{color:#92400e}
+html:is(.bday,.pinkwhite) .year.sunpill{color:#b45309;border-color:rgba(217,119,6,.35)}
+html:is(.bday,.pinkwhite) .status.ok::before{background:#10b981;box-shadow:0 0 10px #10b981}
+html:is(.bday,.pinkwhite) .tag{background:rgba(236,72,153,.14);color:#9d174d;border-color:rgba(236,72,153,.38)}
+html:is(.bday,.pinkwhite) .tag.muted{background:rgba(75,23,48,.06);color:var(--ink-3);border-color:rgba(75,23,48,.14)}
+html:is(.bday,.pinkwhite) .tag.off{background:#ffd9e2;color:#7f1238}
+html:is(.bday,.pinkwhite) .tag.sun{background:#fde68a;color:#78350f}
+html:is(.bday,.pinkwhite) .chip.up b{color:#047857}
+html:is(.bday,.pinkwhite) .chip.down b{color:#be123c}
+html:is(.bday,.pinkwhite) .dt{background:rgba(219,112,147,.18)}
+html:is(.bday,.pinkwhite) .ct.hi{fill:#5b1230}
+html:is(.bday,.pinkwhite) svg.chart line{stroke:rgba(120,40,70,.22)}
+html:is(.bday,.pinkwhite) .col .bar[fill="rgba(255,255,255,.35)"]{fill:rgba(120,40,70,.18)}
+html:is(.bday,.pinkwhite) .cd{background:rgba(255,255,255,.5);border-color:rgba(219,112,147,.18)}
+html:is(.bday,.pinkwhite) .cd.has{box-shadow:inset 0 1px 0 rgba(255,255,255,.85)}
+html:is(.bday,.pinkwhite) .cd.has b,html:is(.bday,.pinkwhite) .cd.has small{color:#5b1230}
+html:is(.bday,.pinkwhite) .cd.rest{background:rgba(255,196,218,.72);border-color:rgba(236,72,153,.4)}
+html:is(.bday,.pinkwhite) .cd.rest small{color:#9d174d}
+html:is(.bday,.pinkwhite) .cd.sun{background:rgba(253,224,71,.32);border-color:rgba(217,119,6,.35)}
+html:is(.bday,.pinkwhite) .cd.sun b{color:#92400e}
+html:is(.bday,.pinkwhite) .cd.sun.has{background:linear-gradient(150deg,rgba(253,224,71,.8),rgba(251,191,36,.62));
   border-color:rgba(217,119,6,.45)}
-html.bday .cd.sun.has b,html.bday .cd.sun.has small{color:#78350f}
-html.bday .cd.cur{box-shadow:0 0 0 2px #ec4899}
-html.bday .cd.sel{box-shadow:0 0 0 2px #fff,0 0 20px rgba(236,72,153,.45)}
-html.bday .cd.sel::before{border-color:rgba(236,72,153,.75)}
-html.bday .cd.cur.sel::before{border-color:#db2777}
-html.bday .seg .thumb,html.bday .tabbar .thumb{background:linear-gradient(135deg,#f9a8d4,#f472b6);
+html:is(.bday,.pinkwhite) .cd.sun.has b,html:is(.bday,.pinkwhite) .cd.sun.has small{color:#78350f}
+html:is(.bday,.pinkwhite) .cd.cur{box-shadow:0 0 0 2px #ec4899}
+html:is(.bday,.pinkwhite) .cd.sel{box-shadow:0 0 0 2px #fff,0 0 20px rgba(236,72,153,.45)}
+html:is(.bday,.pinkwhite) .cd.sel::before{border-color:rgba(236,72,153,.75)}
+html:is(.bday,.pinkwhite) .cd.cur.sel::before{border-color:#db2777}
+html:is(.bday,.pinkwhite) .seg .thumb,html:is(.bday,.pinkwhite) .tabbar .thumb{background:linear-gradient(135deg,#f9a8d4,#f472b6);
   box-shadow:0 6px 20px rgba(236,72,153,.32),inset 0 1px 0 rgba(255,255,255,.8)}
-html.bday .seg button.on,html.bday .tabbar button.on{color:#5b1230}
-html.bday input{color:#4b1730;background:rgba(255,255,255,.6);border-color:rgba(219,112,147,.35)}
-html.bday input::placeholder{color:rgba(75,23,48,.45)}
-html.bday input:focus{border-color:#ec4899;background:#fff;box-shadow:0 0 0 4px rgba(236,72,153,.16)}
-html.bday .grab{background:rgba(75,23,48,.22)}
-html.bday kbd{background:rgba(255,255,255,.6);border-color:rgba(219,112,147,.35);color:var(--ink-2)}
-html.bday .appfoot{border-top-color:rgba(219,112,147,.25)}
-html.bday .primary{color:#fff;background:linear-gradient(135deg,#f472b6,#db2777);
+html:is(.bday,.pinkwhite) .seg button.on,html:is(.bday,.pinkwhite) .tabbar button.on{color:#5b1230}
+html:is(.bday,.pinkwhite) input{color:#4b1730;background:rgba(255,255,255,.6);border-color:rgba(219,112,147,.35)}
+html:is(.bday,.pinkwhite) input::placeholder{color:rgba(75,23,48,.45)}
+html:is(.bday,.pinkwhite) input:focus{border-color:#ec4899;background:#fff;box-shadow:0 0 0 4px rgba(236,72,153,.16)}
+html:is(.bday,.pinkwhite) .grab{background:rgba(75,23,48,.22)}
+html:is(.bday,.pinkwhite) kbd{background:rgba(255,255,255,.6);border-color:rgba(219,112,147,.35);color:var(--ink-2)}
+html:is(.bday,.pinkwhite) .appfoot{border-top-color:rgba(219,112,147,.25)}
+html:is(.bday,.pinkwhite) .primary{color:#fff;background:linear-gradient(135deg,#f472b6,#db2777);
   box-shadow:0 10px 26px rgba(236,72,153,.3),inset 0 1px 0 rgba(255,255,255,.5)}
-html.bday .ghost{background:rgba(255,255,255,.55);border-color:rgba(219,112,147,.35)}
-html.bday .slide{background:linear-gradient(135deg,#f9a8d4,#f472b6)}
-html.bday .slide .sl-label{color:#5b1230}
-html.bday .sw span{border-color:rgba(219,112,147,.3)}
-html.bday .sw.on{color:var(--ink)}
-html.bday .sw.on span{border-color:#db2777;box-shadow:0 0 0 3px rgba(236,72,153,.28)}
-html.bday .slogo{filter:drop-shadow(0 8px 26px rgba(236,72,153,.35))}
+html:is(.bday,.pinkwhite) .ghost{background:rgba(255,255,255,.55);border-color:rgba(219,112,147,.35)}
+html:is(.bday,.pinkwhite) .slide{background:linear-gradient(135deg,#f9a8d4,#f472b6)}
+html:is(.bday,.pinkwhite) .slide .sl-label{color:#5b1230}
+html:is(.bday,.pinkwhite) .sw span{border-color:rgba(219,112,147,.3)}
+html:is(.bday,.pinkwhite) .sw.on{color:var(--ink)}
+html:is(.bday,.pinkwhite) .sw.on span{border-color:#db2777;box-shadow:0 0 0 3px rgba(236,72,153,.28)}
+html:is(.bday,.pinkwhite) .slogo{filter:drop-shadow(0 8px 26px rgba(236,72,153,.35))}
 
 /* ghi chú trong tab Cài đặt khi đang là ngày sinh nhật */
 #hillThemeBox .bdayNote{margin-top:10px;padding:10px 12px;border-radius:14px;font-size:12.5px;line-height:1.5;
