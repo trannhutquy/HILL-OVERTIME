@@ -570,7 +570,7 @@
       box.classList.add('bdayMode');
       var tx = box.querySelector('.tx');
       if (tx) tx.insertAdjacentHTML('afterend',
-        '<div class="bdayNote">🎂 Hôm nay là sinh nhật em nên app tự mặc áo hồng. Mai app sẽ trở lại màu bạn đã chọn.</div>');
+        '<div class="bdayNote">🎂 Hôm nay là sinh nhật em nên app tự mặc áo hồng. Bạn có thể chọn <b>Hồng trắng</b> ở trên để dùng màu này mỗi ngày; mai app sẽ trở lại màu bạn đã chọn.</div>');
     }
   })();
 
