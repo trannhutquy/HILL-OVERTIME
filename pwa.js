@@ -522,7 +522,8 @@
     if (!T || !guide) return;
     var PRESETS = [
       { n: 'Tím–xanh', t: { m: 'hue', h: 233 } }, { n: 'Xanh biển', t: { m: 'hue', h: 205 } }, { n: 'Xanh lá', t: { m: 'hue', h: 150 } },
-      { n: 'Hồng', t: { m: 'hue', h: 320 } }, { n: 'Hoàng hôn', t: { m: 'hue', h: 20 } }, { n: 'Đen', t: { m: 'black' } }
+      { n: 'Hồng', t: { m: 'hue', h: 320 } }, { n: 'Hồng trắng', t: { m: 'pinkwhite' } },
+      { n: 'Hoàng hôn', t: { m: 'hue', h: 20 } }, { n: 'Đen', t: { m: 'black' } }
     ];
     var box = document.createElement('section');
     box.className = 'card glass'; box.id = 'hillThemeBox';
@@ -533,6 +534,7 @@
     guide.insertBefore(box, $('hillPushBox') || guide.querySelector('.verbox'));
 
     function swStyle(t) {
+      if (t.m === 'pinkwhite') return 'linear-gradient(135deg,#ffe1ee,#ffd0e2 55%,#ffffff)';
       var p = t.m === 'black' ? T.BLACK : T.palette(t.h);
       return 'linear-gradient(135deg,' + T.hex(p.bg1) + ',' + T.hex(p.bg2) + ' 55%,' + T.hex(p.bg4) + ')';
     }
@@ -540,12 +542,16 @@
     sw.innerHTML = PRESETS.map(function (p, i) {
       return '<button class="sw" data-i="' + i + '" aria-label="' + p.n + '"><span style="background:' + swStyle(p.t) + '"></span>' + p.n + '</button>';
     }).join('');
-    function same(a, b) { return a && b && a.m === b.m && (a.m === 'black' || Number(a.h) === Number(b.h)); }
+    function same(a, b) {
+      if (!a || !b || a.m !== b.m) return false;
+      if (a.m === 'black' || a.m === 'pinkwhite') return true;
+      return Number(a.h) === Number(b.h);
+    }
     function refresh() {
       var cur = T.get() || { m: 'hue', h: 233 };
       Array.prototype.forEach.call(sw.children, function (b, i) { b.classList.toggle('on', same(cur, PRESETS[i].t)); });
       $('hillHue').value = cur.m === 'hue' ? cur.h : 233;
-      $('hillHue').disabled = cur.m === 'black';
+      $('hillHue').disabled = cur.m === 'black' || cur.m === 'pinkwhite';
       $('hillThemeReset').hidden = !T.get();
     }
     sw.onclick = function (e) {
